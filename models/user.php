@@ -11,9 +11,9 @@
             $this->password = $password;
         }
 
-        public function login($username,$password, $conn){
+        public function login($username,$password, mysqli $conn){
             $string =  "SELECT * FROM user WHERE username = '$username' AND password = '$password'";
-            return ;
+            return $conn->query($string);
         }
 
 
