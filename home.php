@@ -65,7 +65,8 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <?php while ($red = $result->fetch_array()) { ?>
+                            <?php if($result->num_rows > 0){ 
+                                while ($red = $result->fetch_array()) { ?>
                                 <tr>
                                     <td><?php echo $red["predmet"] ?></td>
                                     <td><?php echo $red["katedra"] ?></td>
@@ -78,11 +79,11 @@
                                         </label>
                                     </td>
                                 </tr>
-                            <?php } ?>
-                            ?>
-                            <tr>
-                                <td colspan="5" class="text-center">Nema unetih kolokvijuma</td>
-                            </tr>
+                            <?php } } else{?>
+                                <tr>
+                                    <td colspan="5" class="text-center">Nema unetih kolokvijuma</td>
+                                </tr>
+                            <?php }?>
                         </tbody>
                     </table>
 
