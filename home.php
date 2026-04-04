@@ -1,18 +1,22 @@
 <?php 
 
-session_start();
+    require "dbBroker.php";
+    require "models/prijava.php";
 
-if(!isset($_SESSION['user_id'])){
-    header("Location: index.php");
-    exit();
-}
+    session_start();
 
-if(isset($_POST['submit']) && $_POST['submit']=='log_out'){
-    session_destroy();
-    header("Location: index.php");
-    exit();
-}
+    if(!isset($_SESSION['user_id'])){
+        header("Location: index.php");
+        exit();
+    }
 
+    if(isset($_POST['submit']) && $_POST['submit']=='log_out'){
+        session_destroy();
+        header("Location: index.php");
+        exit();
+    }
+
+    $result = Prijava::getAll($conn);
 
 ?>
 
