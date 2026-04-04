@@ -3,6 +3,8 @@
 require "dbBroker.php";
 require "models/user.php";
 
+session_start();
+
 if (isset($_POST['submit']) && isset($_POST['username']) && isset($_POST['password'])) {
     $u = $_POST['username'];
     $p = $_POST['password'];
@@ -10,6 +12,8 @@ if (isset($_POST['submit']) && isset($_POST['username']) && isset($_POST['passwo
     $user = new User(null, $u, $p);
     $result = $user->loginUser($u, $p, $conn);
     if ($result->num_rows == 1) {
+        $row = $result->fetch_assoc();
+        $_SESSION['user_id'] = $row['id'];
         header("Location: home.php");
         exit();
     }
